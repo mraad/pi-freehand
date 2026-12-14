@@ -16,7 +16,7 @@ cd "$work"
 
 # -ne keeps your installed extensions out (an installed pi-freehand would load twice); codemode is a built-in
 # extension, so load it back by its builtin: path. --tools turns it on without MCP servers.
-base=(pi -ne -e builtin:codemode -e "$ext" --no-mcp --tools bash,codemode "${model_args[@]}")
+base=(pi -ne -e builtin:codemode -e "$ext" --no-mcp --tools bash,codemode ${model_args[@]+"${model_args[@]}"})
 child="pi -ne -e $ext --no-mcp ${1:+--model $1} -p 'Reply with the single word: pong'"
 prompt="If a codemode tool is available, write ONE codemode script that runs this exact command with tools.bash and returns { output: result.output } (an object, so the output comes back JSON-escaped); otherwise run it with bash and start your reply with NO-CODEMODE. Command: $child
 Then reply with the returned output, verbatim."

@@ -169,7 +169,7 @@ Use the same command if your pi settings turn on `codemode` for every session (`
 limits and hard budgets apply to each call it makes. When a script runs a child `pi -p` through `tools.bash`, the
 child's usage is counted, and the script's `output` holds the `[child run]` summary in place of the raw marker. Usage
 that codemode reports for its own `models.*` calls is added to the meter and the budget when the script ends, at the
-cost pi works out for it (a local model counts as $0).
+cost the call reports. Tokens reported without a cost make the total `cost n/a`, as for any model without rates.
 
 With `"codemode": { "mode": "only" }` in pi's settings, pi hides `bash`'s declaration, and the model reaches `bash`
 only from scripts. The prompt's tool line still names `bash`, because the model can still call it that way.

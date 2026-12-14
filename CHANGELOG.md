@@ -13,8 +13,9 @@ pi shows entries newer than the installed version after an update, so write them
   to the model, and from there to a parent's stdout, where the child could be counted twice. The `output` field now
   holds the `[child run]` summary, the same as the text the model sees.
 - **The meter and budgets now include usage that tools report**, such as codemode's `models.classify()` and
-  `models.generateImages()`, at the cost pi works out for it. Before, only the model's own turns and child runs
-  were counted. Other extensions' tools that report `usage` are now counted too.
+  `models.generateImages()`, at the cost the call reports. Before, only the model's own turns and child runs
+  were counted. Other extensions' tools that report `usage` are now counted too; one that reports tokens without a
+  cost makes the total `cost n/a`, which also stops a dollar budget from passing to children.
 
 ### Added
 

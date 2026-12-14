@@ -234,7 +234,7 @@ describe("codemode", () => {
 		expect(await pi.toolCall("c2")).toMatchObject({ block: true, reason: expect.stringContaining("dollar budget") });
 	});
 
-	it("keeps the cost known when a tool reports tokens at $0, as a local model does", async () => {
+	it("makes the cost unknown when a tool reports tokens but no dollars", async () => {
 		resetProcess({ PI_FREEHAND: "1" });
 		const pi = fakePi();
 		await pi.start();
@@ -247,7 +247,7 @@ describe("codemode", () => {
 			content: [{ type: "text", text: "x" }],
 			usage,
 		})) as { content: { text: string }[] };
-		expect(out.content[1]?.text).toContain("tokens 110 (0% cached) · $0.10");
+		expect(out.content[1]?.text).toContain("tokens 110 (0% cached) · cost n/a");
 	});
 });
 

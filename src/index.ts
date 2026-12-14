@@ -17,7 +17,7 @@ import { isToolCallEventType } from "@earendil-works/pi-coding-agent";
 import { type Config, DEFAULT_TOOLS, keeps, num, readConfig } from "./config.ts";
 import { extractMarkers, formatMarker, type MarkerPayload, newer, summaryLine } from "./marker.ts";
 import { meterLine } from "./meter.ts";
-import { tallyMessage } from "./pricing.ts";
+import { tallyMessage, tallyToolUsage } from "./pricing.ts";
 import { buildPrompt } from "./prompt.ts";
 import { add, sum, type Tally, zero } from "./tally.ts";
 
@@ -196,20 +196,7 @@ export default function freehand(pi: ExtensionAPI): void {
 
 		// The tool's own usage, such as codemode's `models.*` calls. pi reports nested calls' usage on their own
 		// events and merges it into the caller's result later, so counting every event counts each call once.
-		// pi has already priced it from its catalog, so $0 means free (a local model), not unknown.
-		const u = event.usage;
-		if (u) {
-			const { input, output, cacheRead, cacheWrite } = u;
-			add(self, {
-				input,
-				output,
-				cacheRead,
-				cacheWrite,
-				tokens: u.totalTokens,
-				cost: u.cost?.total ?? 0,
-				costMode: "known",
-			});
-		}
+		if (event.usage) add(self, tallyToolUsage(event.usage));
 
 		// A child writes a partial marker per turn and a complete one at the end: keep the newest
 		// report per child, drop every marker line, and show one summary line per child instead.
